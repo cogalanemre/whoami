@@ -68,7 +68,8 @@ function ActionButtons({ socialMedia }: ActionButtonsProps) {
   return (
     <Stack
       direction="row"
-      spacing={3}
+      spacing={{ xs: 1.5, sm: 3 }}
+      useFlexGap
       sx={STYLE.CONTAINER}
     >
       {socialMediaButtons}

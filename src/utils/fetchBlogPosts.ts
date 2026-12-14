@@ -33,7 +33,10 @@ const AVERAGE_READING_SPEED = 200;
 
 // HTML içeriğinden metin çıkaran yardımcı fonksiyon
 function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, '');
+  return html
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 // Kelime sayısını hesaplayan yardımcı fonksiyon
@@ -56,11 +59,13 @@ export async function fetchBlogPosts(): Promise<BlogPost[]> {
     return feed.items.map(item => {
       // HTML içeriğini temizle
       const cleanContent = item['content:encoded'] || item.content || '';
-      const plainText = stripHtml(cleanContent);
+      const title = (item.title || '').trim();
+      const plainText = stripHtml(item.contentSnippet || cleanContent);
+      const body = title && plainText.startsWith(title) ? plainText.slice(title.length).trim() : plainText;
 
       return {
-        title: item.title || '',
-        description: item.contentSnippet || plainText.substring(0, 200) + '...',
+        title,
+        description: body.length > 200 ? `${body.substring(0, 200).trimEnd()}...` : body,
         link: item.link || '',
         pubDate: new Date(item.pubDate || ''),
         thumbnail: item['content:encoded'] ? extractThumbnail(item['content:encoded']) : undefined,

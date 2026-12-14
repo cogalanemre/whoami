@@ -23,6 +23,7 @@
 import { Card, CardContent, Typography, Chip, Stack, CardMedia, CardHeader, Box, CardActions } from '@mui/material';
 import { Project } from '@/types';
 import { formatDate, calculateDuration } from '@/utils/dateUtils';
+import { getTranslation } from '@/i18n/utils';
 import { projectCardStyles as STYLES } from '@/styles/cards/ProjectCard.styles';
 import { useAppContext } from '@/context/AppContext';
 import { FaCalendarAlt, FaClock } from 'react-icons/fa';
@@ -127,7 +128,7 @@ function ProjectCard({ project }: ProjectCardProps) {
           <Box sx={STYLES.META}>
             <InfoWithIcon 
               icon={FaCalendarAlt} 
-              text={`${formatDate(project.startDate, lang)} - ${project.endDate ? formatDate(project.endDate, lang) : 'Present'}`} 
+              text={`${formatDate(project.startDate, lang)} - ${project.endDate ? formatDate(project.endDate, lang) : getTranslation('experience.current', lang)}`}
               fontSize="0.875rem" 
             />
             <InfoWithIcon 

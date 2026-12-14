@@ -12,10 +12,10 @@ import '../globals.css';
 import ClientLayout from '../client-layout';
 import type { Viewport, Metadata } from 'next';
 import { Suspense } from 'react';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v15-appRouter';
 
-type SupportedLanguages = 'tr' | 'en';
 type LayoutParams = {
-  lang: SupportedLanguages;
+  lang: string;
 };
 
 /**
@@ -92,10 +92,10 @@ export default async function RootLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: LayoutParams;
+  params: Promise<LayoutParams>;
 }) {
   // params nesnesini await et
-  const { lang } = await Promise.resolve(params);
+  const { lang } = await params;
 
   return (
     <html lang={lang} suppressHydrationWarning>
@@ -103,9 +103,11 @@ export default async function RootLayout({
         className={`${nunito.className} h-full`}
         suppressHydrationWarning
       >
-        <Suspense>
-          <ClientLayout>{children}</ClientLayout>
-        </Suspense>
+        <AppRouterCacheProvider>
+          <Suspense>
+            <ClientLayout>{children}</ClientLayout>
+          </Suspense>
+        </AppRouterCacheProvider>
       </body>
     </html>
   );

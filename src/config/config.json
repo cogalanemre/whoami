@@ -1,6 +1,6 @@
 {
   "domain": {
-    "production": "https://emrecogalan.com",
+    "production": "https://www.emrecogalan.com",
     "development": "http://localhost:3000"
   },
   "features": {
@@ -11,7 +11,6 @@
       "education": true,
       "blog": true,
       "projects": true,
-      "skills": true,
       "recommendations": true,
       "contact": {
         "contactInfo": true,
@@ -39,7 +38,7 @@
   "security": {
     "cors": {
       "origins": {
-        "production": ["https://cogalanemre.com"],
+        "production": ["https://www.emrecogalan.com"],
         "development": ["http://localhost:3000"]
       },
       "methods": ["GET", "POST"],

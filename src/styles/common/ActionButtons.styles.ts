@@ -3,6 +3,8 @@ export const STYLE = {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    gap: 1,
+    flexWrap: 'wrap',
+    maxWidth: '100%',
+    px: 2,
   },
 } as const; 

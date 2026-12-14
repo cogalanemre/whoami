@@ -6,7 +6,6 @@ export const translationSchema = z.object({
     education: z.string(),
     blog: z.string(),
     contact: z.string(),
-    skills: z.string(),
     social: z.string(),
     projects: z.string(),
     recommendations: z.string(),
@@ -72,16 +71,6 @@ export const translationSchema = z.object({
       contract: z.string(),
       freelance: z.string(),
     }),
-  }),
-  skills: z.object({
-    showAll: z.string(),
-    showLess: z.string(),
-    duration: z.object({
-      year: z.string(),
-      years: z.string(),
-      month: z.string(),
-      months: z.string()
-    })
   }),
   error: z.object({
     title: z.string(),

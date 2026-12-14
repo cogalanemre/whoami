@@ -67,15 +67,15 @@ interface BlogCardProps {
  * @returns {JSX.Element} Blog kartı
  */
 function BlogCard({ post }: BlogCardProps) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
 
   // Meta bilgilerini memoize et
   const { readingTimeText, publishDateText } = useMemo(() => ({
     readingTimeText: `${post.readingTime.minutes} ${
       post.readingTime.minutes > 1 ? t('blog.readingTime.minutes') : t('blog.readingTime.minute')
     }`,
-    publishDateText: formatDate(post.pubDate)
-  }), [post.readingTime.minutes, post.pubDate, t]);
+    publishDateText: formatDate(post.pubDate, locale)
+  }), [post.readingTime.minutes, post.pubDate, t, locale]);
 
   return (
     <Card component="article" role="article" aria-label={post.title} sx={{ ...BLOG_CARD_STYLES.CARD, display: 'flex', flexDirection: 'column' }}>

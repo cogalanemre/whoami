@@ -9,8 +9,8 @@
       "mail": "mail@emrecogalan.com"
     },
     "titles": {
-      "tr": ["Senior Software Engineer", "Full Stack Developer", "AI Researcher"],
-      "en": ["Senior Software Engineer", "Full Stack Developer", "AI Researcher"]
+      "tr": ["Senior Software Engineer", "AI Agent Developer"],
+      "en": ["Senior Software Engineer", "AI Agent Developer"]
     }
   },
   "experiences": [
@@ -26,7 +26,7 @@
         "position": "Senior Software Engineer",
         "location": "Ataşehir, İstanbul, Türkiye",
         "description": [
-          "Ödeme aracı entegrasyonu, kampanya modülü ve doğrudan taşıyıcı faturalama (DCB) modülü dahil olmak üzere çeşitli projelerde çalıştım.",
+          "Ödeme kolaylaştırıcı (payment facilitator) entegrasyonu, kampanya modülü ve operatör faturalandırma (Direct Carrier Billing, DCB) modülü dahil olmak üzere çeşitli projelerde çalıştım.",
           "C# ve .NET Core kullanarak API'ler geliştirdim.",
           "JavaScript ve DevExtreme ile kullanıcı arayüzleri oluşturdum.",
           "Veritabanı yönetimi için MSSQL kullandım.",
@@ -44,7 +44,7 @@
           "Followed the Agile Scrum methodology, using JIRA for task and project management."
         ]
       },
-      "skillTags": ["C#", "ASP.NET CORE", "MSSQL", "JavaScript", "JIRA", "Agile Scrum", "Jenkins", "PL/SQL", "GitLab"]
+      "skillTags": ["C#", "ASP.NET Core", "MSSQL", "JavaScript", "JIRA", "Agile Scrum", "Jenkins", "PL/SQL", "GitLab"]
     },
     {
       "company": "OBSS",
@@ -60,13 +60,13 @@
         "position": "Senior Software Consultant",
         "location": "Ankara, Türkiye",
         "description": [
-          "Aselsan'da outsource Senior Software Consultant olarak çalıştım.",
+          "Aselsan projelerinde dış kaynak (outsource) Senior Software Consultant olarak çalıştım.",
           "Java 8+, Spring ve Hibernate kullanarak mikroservisler geliştirdim.",
-          "Event-Driven mimarisine sahip mikroservislerimizi haberleştirmek için Kafka teknolojisinde deneyim kazandım.",
-          "React kullanarak single-page, single-root uygulamalar geliştirdim.",
-          "Database management için PostgreSQL kullandım.",
+          "Event-driven mimarideki mikroservisler arası iletişimi Kafka ile kurguladım.",
+          "React ile single-page uygulamalar (SPA) geliştirdim.",
+          "Veritabanı yönetimi için PostgreSQL kullandım.",
           "Servisleri Kubernetes'e deploy ettim.",
-          "Agile Scrum metodolojisini takip ederek, task ve project management için JIRA kullandım."
+          "Agile Scrum metodolojisini takip ederek, görev ve proje yönetimi için JIRA kullandım."
         ]
       },
       "en": {
@@ -76,7 +76,7 @@
           "Worked as an outsourced Senior Software Consultant at Aselsan.",
           "Developed microservices using Java 8+, Spring, and Hibernate.",
           "Implemented event-driven communication between services using Kafka.",
-          "Developed single-page, single-root applications using React.",
+          "Developed single-page applications (SPA) using React.",
           "Used PostgreSQL for database management.",
           "Deployed services to Kubernetes.",
           "Followed the Agile Scrum methodology, using JIRA for task and project management."
@@ -98,10 +98,10 @@
         "position": "Software Engineer",
         "location": "İstanbul, Türkiye",
         "description": [
-          "Vodafone projelerinde outsource developer olarak çalıştım.",
-          "Telekominasyon sektörü standartlarını belirleyen TMForum'dan OPEN API sertifikasını aldım.",
+          "Vodafone projelerinde dış kaynak (outsource) developer olarak çalıştım.",
+          "Telekomünikasyon sektörünün standartlarını belirleyen TM Forum'dan Open API sertifikasını aldım.",
           "Java, Spring Boot ve Hibernate kullanarak mikroservisler geliştirdim.",
-          "Camunda ve BPMN 2.0 notasyonu kullanarak Business Management Microservice'den sorumluluk aldım.",
+          "Camunda ve BPMN 2.0 notasyonu kullanarak Business Management mikroservisinin sorumluluğunu üstlendim.",
           "Veri depolama ve caching işlemleri için Oracle DB, MongoDB ve Redis ile çalıştım.",
           "Jenkins kullanarak mikroservisleri OpenShift'e deploy ettim.",
           "Agile Scrum metodolojisini takip ederek, görev ve proje yönetimi için JIRA kullandım."
@@ -112,7 +112,7 @@
         "location": "Istanbul, Turkey",
         "description": [
           "Worked as an outsourced developer on Vodafone projects.",
-          "I received the OPEN API certification from TMForum, which sets the standards for the telecommunications sector.",
+          "Earned the Open API certification from TM Forum, the standards body for the telecommunications industry.",
           "Developed microservices using Java, Spring Boot, and Hibernate.",
           "Took responsibility for the Business Management Microservice, utilizing Camunda and BPMN 2.0 notation.",
           "Handled data storage and caching with Oracle DB, MongoDB, and Redis.",
@@ -148,6 +148,8 @@
         "position": "Software Engineer",
         "location": "Ankara, Turkey",
         "description": [
+          "Developed microservices using Java and Spring Boot.",
+          "Took part in the remake project to rebuild Sikayetvar's infrastructure.",
           "Built an autocomplete microservice using Elasticsearch.",
           "Developed services with RESTful communication.",
           "Used MySQL for database management.",
@@ -167,12 +169,12 @@
       "startDate": "2025-04-01",
       "endDate": null,
       "tr": {
-        "description": "Whoami, React, Next.js ve Material UI kullanılarak geliştirilen, kişisel CV ve portfolyo sunumuna yönelik modern bir web uygulamasıdır.Çoklu dil desteği, açık/koyu tema seçeneği, SEO uyumluluğu ve yüksek performans gibi özellikler sunar.Açık kaynak kodlu olarak MIT lisansı ile GitHub'da yayımladığım bu projeye katkıda bulunabilir ya da kaynak kodlarını kendi projelerinizde özgürce kullanabilirsiniz."
+        "description": "Whoami, React, Next.js ve Material UI kullanılarak geliştirilen, kişisel CV ve portfolyo sunumuna yönelik modern bir web uygulamasıdır. Çoklu dil desteği, açık/koyu tema seçeneği, SEO uyumluluğu ve yüksek performans gibi özellikler sunar. Açık kaynak kodlu olarak MIT lisansı ile GitHub'da yayımladığım bu projeye katkıda bulunabilir ya da kaynak kodlarını kendi projelerinizde özgürce kullanabilirsiniz."
       },
       "en": {
-        "description": "Whoami is a modern web application built with React, Next.js, and Material UI for showcasing personal CVs and portfolios.It offers features such as multi-language support, light/dark theme toggle, SEO friendliness, and high performance.The project is open source and released under the MIT license on GitHub. You are welcome to contribute or freely use the source code in your own projects."
+        "description": "Whoami is a modern web application built with React, Next.js, and Material UI for showcasing personal CVs and portfolios. It offers features such as multi-language support, light/dark theme toggle, SEO friendliness, and high performance. The project is open source and released under the MIT license on GitHub. You are welcome to contribute or freely use the source code in your own projects."
       },
-      "skillTags": ["Next JS", "React JS", "Meterial UI", "Typescript", "JavaScript"]
+      "skillTags": ["Next JS", "React JS", "Material UI", "TypeScript", "JavaScript"]
     }
   ],
   "education": [

@@ -6,7 +6,6 @@ const tr: TranslationType = {
     education: 'Eğitim',
     blog: 'Blog',
     contact: 'İletişim',
-    skills: 'Yetenekler',
     social: 'Sosyal Medya',
     projects: 'Projeler',
     recommendations: 'Tavsiyeler',
@@ -72,16 +71,6 @@ const tr: TranslationType = {
       contract: 'Sözleşmeli',
       freelance: 'Serbest',
     },
-  },
-  skills: {
-    showAll: 'Tüm Becerileri Göster',
-    showLess: 'Daha Az Göster',
-    duration: {
-      year: 'yıl',
-      years: 'yıl',
-      month: 'ay',
-      months: 'ay'
-    }
   },
   error: {
     title: 'Bir Hata Oluştu',

@@ -6,9 +6,9 @@ const en: TranslationType = {
     education: 'Education',
     blog: 'Blog',
     contact: 'Contact',
-    skills: 'Skills',
     social: 'Social Media',
     projects: 'Projects',
+    recommendations: 'Recommendations',
     hero: 'Home',
   },
   navigation: {
@@ -50,6 +50,7 @@ const en: TranslationType = {
       card: 'education details',
       logo: 'logo',
       duration: 'education duration',
+      dates: 'education dates',
     },
   },
   theme: {
@@ -70,16 +71,6 @@ const en: TranslationType = {
       contract: 'Contract',
       freelance: 'Freelance',
     },
-  },
-  skills: {
-    showAll: 'Show All Skills',
-    showLess: 'Show Less',
-    duration: {
-      year: 'year',
-      years: 'years',
-      month: 'month',
-      months: 'months'
-    }
   },
   error: {
     title: 'An Error Occurred',

@@ -22,7 +22,7 @@ export const BLOG_CARD_STYLES = {
     WebkitLineClamp: 5,
     WebkitBoxOrient: 'vertical',
     overflow: 'hidden',
-    textAlign: 'justify',
+    textAlign: 'left',
   },
   CARD_ACTIONS: {
     ...THEME_STYLE.CARD_ACTIONS,

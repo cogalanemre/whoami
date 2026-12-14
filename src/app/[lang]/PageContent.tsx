@@ -10,7 +10,7 @@ import { getTranslation } from '@/i18n/utils';
 import type { CvFile } from '@/utils/getCvFiles';
 import { AppProvider } from '@/context/AppContext';
 import NavigationCard from '@/components/cards/NavigationCard';
-import { FaHome, FaBriefcase, FaCodeBranch, FaCode, FaGraduationCap, FaNewspaper, FaAddressCard, FaQuoteLeft } from 'react-icons/fa';
+import { FaHome, FaBriefcase, FaCodeBranch, FaGraduationCap, FaNewspaper, FaAddressCard, FaQuoteLeft } from 'react-icons/fa';
 import { Box } from '@mui/material';
 
 /**
@@ -75,15 +75,6 @@ const DynamicProjectSection = dynamic(() => import('@/components/sections/Projec
 });
 
 /**
- * Yetenekler bölümü
- * Kullanıcının yeteneklerini kategorilere göre gösterir
- * SSR aktif: SEO için önemli içerik
- */
-const DynamicSkillSection = dynamic(() => import('@/components/sections/SkillSection'), {
-  ssr: true, // SEO için kritik içerik
-});
-
-/**
  * Tavsiye bölümü
  * Kullanıcının aldığı tavsiyeleri gösterir
  * SSR aktif: SEO için önemli içerik
@@ -140,7 +131,6 @@ function PageContent({ lang, blogPosts, totalExperience, hero, cvFiles }: PageCo
     sections: {
       hero: getTranslation('sections.hero', lang),
       experience: getTranslation('sections.experience', lang),
-      skills: getTranslation('sections.skills', lang),
       education: getTranslation('sections.education', lang),
       blog: getTranslation('sections.blog', lang),
       projects: getTranslation('sections.projects', lang),
@@ -163,7 +153,7 @@ function PageContent({ lang, blogPosts, totalExperience, hero, cvFiles }: PageCo
     CONTAINER: {
       position: 'relative',
       minHeight: '100vh',
-      py: 4,
+      py: { xs: 0, md: 4 },
       px: { xs: 2, sm: 3, md: 4 },
       pl: { xs: 2, sm: 3, md: 4, lg: 12 }, // Reduced left padding for smaller navigation card
     },
@@ -185,11 +175,6 @@ function PageContent({ lang, blogPosts, totalExperience, hero, cvFiles }: PageCo
       id: 'projects',
       title: t.sections.projects,
       icon: <FaCodeBranch />,
-    },
-    {
-      id: 'skills',
-      title: t.sections.skills,
-      icon: <FaCode />,
     },
     {
       id: 'education',
@@ -217,7 +202,6 @@ function PageContent({ lang, blogPosts, totalExperience, hero, cvFiles }: PageCo
     'hero',
     'experience',
     'projects',
-    'skills',
     'education',
     'blog',
     'recommendations',
@@ -251,13 +235,7 @@ function PageContent({ lang, blogPosts, totalExperience, hero, cvFiles }: PageCo
         <NavigationCard sections={navigationSections} activeSection={activeSection} />
         <Grid
           container
-          spacing={STYLE.SPACING}
-          sx={{
-            '& > .MuiGrid-item': {
-              paddingLeft: '0 !important',
-              paddingRight: '0 !important'
-            }
-          }}
+          rowSpacing={STYLE.SPACING}
         >
           {/* Hero Section */}
           <SectionGrid>
@@ -283,17 +261,6 @@ function PageContent({ lang, blogPosts, totalExperience, hero, cvFiles }: PageCo
               <DynamicProjectSection
                 projects={resumeData.projects}
                 sectionTitle={t.sections.projects}
-              />
-            </div>
-          </SectionGrid>
-
-          {/* Skills Section */}
-          <SectionGrid condition={config.features.sections.skills}>
-            <div id="skills">
-              <DynamicSkillSection
-                experiences={resumeData.experiences}
-                projects={resumeData.projects}
-                sectionTitle={t.sections.skills}
               />
             </div>
           </SectionGrid>

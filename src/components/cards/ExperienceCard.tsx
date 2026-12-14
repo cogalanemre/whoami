@@ -44,7 +44,7 @@ import {
   SxProps,
   Theme,
 } from '@mui/material';
-import { memo, useMemo, useEffect, useState, useRef } from 'react';
+import { memo, useMemo, useEffect, useState, useRef, type ReactNode } from 'react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { Experience } from '@/types/experience';
 import InfoWithIcon from '@/components/common/InfoWithIcon';
@@ -53,6 +53,33 @@ import { WorkingModel, EmploymentType } from '@/types/experience';
 import { formatDate, calculateDuration } from '@/utils/dateUtils';
 import { forwardRef } from 'react';
 import { EXPERIENCE_CARD_STYLES } from '@/styles/cards/ExperienceCard.styles';
+
+const LINKED_LOGO_STYLE = {
+  cursor: 'pointer',
+  transition: 'transform 0.2s',
+  '&:hover': {
+    transform: 'scale(1.05)',
+  },
+} as const;
+
+const SUB_LOGO_STYLE = {
+  position: 'absolute',
+  bottom: { xs: -4, md: -8 },
+  right: { xs: -4, md: -8 },
+  width: { xs: 28, md: 48 },
+  height: { xs: 28, md: 48 },
+  zIndex: 1,
+} as const;
+
+function LogoLink({ href, children }: { href?: string; children: ReactNode }) {
+  if (!href) return <>{children}</>;
+
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none' }}>
+      {children}
+    </a>
+  );
+}
 
 /**
  * Deneyim Kartı Props Interface
@@ -120,10 +147,10 @@ const ExperienceCard = forwardRef<HTMLDivElement, ExperienceCardProps>(({ experi
 
   // Tarih formatlamasını memoize et
   const dateRange = useMemo(() => 
-    `${formatDate(experience.startDate)} - ${
-      experience.endDate ? formatDate(experience.endDate) : 'Present'
+    `${formatDate(experience.startDate, actualLocale)} - ${
+      experience.endDate ? formatDate(experience.endDate, actualLocale) : t('experience.current')
     }`,
-    [experience.startDate, experience.endDate]
+    [experience.startDate, experience.endDate, actualLocale, t]
   );
 
   // Seçili kartı belirle
@@ -185,123 +212,31 @@ const ExperienceCard = forwardRef<HTMLDivElement, ExperienceCardProps>(({ experi
         sx={EXPERIENCE_CARD_STYLES.CARD_HEADER}
         avatar={
           experience.logo && (
-            experience.companyLink ? (
-              <a
-                href={experience.companyLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ textDecoration: 'none' }}
-              >
-                <Box sx={{ position: 'relative' }}>
-                  <Avatar
-                    src={experience.logo}
-                    alt={`${experience.company} logo`}
-                    sx={{ 
-                      ...EXPERIENCE_CARD_STYLES.AVATAR,
-                      cursor: 'pointer',
-                      transition: 'transform 0.2s',
-                      '&:hover': {
-                        transform: 'scale(1.05)'
-                      }
-                    }}
-                  />
-                  {experience.subLogo && (
-                    experience.subLogoLink ? (
-                      <a
-                        href={experience.subLogoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ textDecoration: 'none' }}
-                      >
-                        <Avatar
-                          src={experience.subLogo}
-                          alt={`${experience.company} sub logo`}
-                          sx={{
-                            ...EXPERIENCE_CARD_STYLES.AVATAR,
-                            position: 'absolute',
-                            bottom: -8,
-                            right: -8,
-                            width: 48,
-                            height: 48,
-                            zIndex: 1,
-                            cursor: 'pointer',
-                            transition: 'transform 0.2s',
-                            '&:hover': {
-                              transform: 'scale(1.05)'
-                            }
-                          }}
-                        />
-                      </a>
-                    ) : (
-                      <Avatar
-                        src={experience.subLogo}
-                        alt={`${experience.company} sub logo`}
-                        sx={{
-                          ...EXPERIENCE_CARD_STYLES.AVATAR,
-                          position: 'absolute',
-                          bottom: -8,
-                          right: -8,
-                          width: 48,
-                          height: 48,
-                          zIndex: 1
-                        }}
-                      />
-                    )
-                  )}
-                </Box>
-              </a>
-            ) : (
-              <Box sx={{ position: 'relative' }}>
+            <Box sx={{ position: 'relative' }}>
+              <LogoLink href={experience.companyLink}>
                 <Avatar
                   src={experience.logo}
                   alt={`${experience.company} logo`}
-                  sx={{ ...EXPERIENCE_CARD_STYLES.AVATAR }}
+                  sx={{
+                    ...EXPERIENCE_CARD_STYLES.AVATAR,
+                    ...(experience.companyLink ? LINKED_LOGO_STYLE : {}),
+                  }}
                 />
-                {experience.subLogo && (
-                  experience.subLogoLink ? (
-                    <a
-                      href={experience.subLogoLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      style={{ textDecoration: 'none' }}
-                    >
-                      <Avatar
-                        src={experience.subLogo}
-                        alt={`${experience.company} sub logo`}
-                        sx={{
-                          ...EXPERIENCE_CARD_STYLES.AVATAR,
-                          position: 'absolute',
-                          bottom: -8,
-                          right: -8,
-                          width: 48,
-                          height: 48,
-                          zIndex: 1,
-                          cursor: 'pointer',
-                          transition: 'transform 0.2s',
-                          '&:hover': {
-                            transform: 'scale(1.05)'
-                          }
-                        }}
-                      />
-                    </a>
-                  ) : (
-                    <Avatar
-                      src={experience.subLogo}
-                      alt={`${experience.company} sub logo`}
-                      sx={{
-                        ...EXPERIENCE_CARD_STYLES.AVATAR,
-                        position: 'absolute',
-                        bottom: -8,
-                        right: -8,
-                        width: 48,
-                        height: 48,
-                        zIndex: 1
-                      }}
-                    />
-                  )
-                )}
-              </Box>
-            )
+              </LogoLink>
+              {experience.subLogo && (
+                <LogoLink href={experience.subLogoLink}>
+                  <Avatar
+                    src={experience.subLogo}
+                    alt={`${experience.company} sub logo`}
+                    sx={{
+                      ...EXPERIENCE_CARD_STYLES.AVATAR,
+                      ...SUB_LOGO_STYLE,
+                      ...(experience.subLogoLink ? LINKED_LOGO_STYLE : {}),
+                    }}
+                  />
+                </LogoLink>
+              )}
+            </Box>
           )
         }
         title={

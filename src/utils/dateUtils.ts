@@ -107,18 +107,6 @@ export const formatDate = (date: DateInput, locale: Locale = 'tr'): string => {
 };
 
 /**
- * İki tarih arasındaki ay farkını hesaplar
- */
-const calculateExperienceMonths = (experience: {
-  startDate: DateInput;
-  endDate?: DateInput | null;
-}): number => {
-  const start = normalizeDate(experience.startDate);
-  const end = experience.endDate ? normalizeDate(experience.endDate) : new Date();
-  return calculateMonthsBetween(start, end);
-};
-
-/**
  * Toplam deneyim süresini hesaplar
  */
 export const calculateTotalExperience = (
@@ -128,31 +116,7 @@ export const calculateTotalExperience = (
   }>,
   locale: Locale = 'tr'
 ): string => {
-  const totalMonths = experiences.reduce((total, exp) => total + calculateExperienceMonths(exp), 0);
-  return formatDuration(totalMonths, locale);
-};
-
-/**
- * Yeteneklere göre toplam deneyim süresini hesaplar
- */
-export const calculateSkillDuration = (
-  experiences: Array<{
-    startDate: DateInput;
-    endDate?: DateInput | null;
-    skillTags: string[];
-  }>
-): Map<string, number> => {
-  const skillDurations = new Map<string, number>();
-
-  experiences.forEach(exp => {
-    const months = calculateExperienceMonths(exp);
-    exp.skillTags.forEach(skillTag => {
-      const currentDuration = skillDurations.get(skillTag) || 0;
-      skillDurations.set(skillTag, currentDuration + months);
-    });
-  });
-
-  return skillDurations;
+  return formatDuration(calculateTotalMonths(experiences), locale);
 };
 
 /**
@@ -164,5 +128,18 @@ export const calculateTotalMonths = (
     endDate?: DateInput | null;
   }>
 ): number => {
-  return experiences.reduce((total, exp) => total + calculateExperienceMonths(exp), 0);
+  const workedMonths = new Set<number>();
+
+  experiences.forEach(exp => {
+    const start = normalizeDate(exp.startDate);
+    const end = exp.endDate ? normalizeDate(exp.endDate) : new Date();
+    const firstMonth = start.getFullYear() * 12 + start.getMonth();
+    const lastMonth = end.getFullYear() * 12 + end.getMonth();
+
+    for (let month = firstMonth; month <= lastMonth; month++) {
+      workedMonths.add(month);
+    }
+  });
+
+  return workedMonths.size;
 };

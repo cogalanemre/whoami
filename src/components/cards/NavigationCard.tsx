@@ -14,7 +14,7 @@ interface NavigationCardProps {
   sections: {
     id: string;
     title: string;
-    icon: React.ReactNode;
+    icon: React.ReactElement<{ style?: React.CSSProperties }>;
   }[];
   activeSection?: string;
 }
@@ -25,6 +25,7 @@ function NavigationCard({ sections, activeSection }: NavigationCardProps) {
     <Card
       sx={{
         ...STYLES.CARD,
+        display: { xs: 'none', lg: 'block' },
         position: 'fixed',
         left: 20,
         top: '50%',

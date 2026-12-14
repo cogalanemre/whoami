@@ -16,29 +16,22 @@ import PageContent from './PageContent';
 import { Metadata } from 'next';
 import { getCvFiles } from '@/utils/getCvFiles';
 
-/**
- * Build zamanında oluşturulan statik veriler
- * Her dil için ayrı başlık, açıklama ve toplam deneyim bilgilerini içerir
- * Seo için metadatalar buradan oluşturulur
- *
- * @type {Record<'tr' | 'en', {
- *   totalExperience: string,
- *   title: string,
- *   description: string
- * }>}
- */
-const staticData = {
-  tr: {
-    totalExperience: calculateTotalExperience(resumeData.experiences, 'tr'),
-    title: `${resumeData.hero.name} - ${resumeData.hero.titles.tr[0]}`,
-    description: `${resumeData.hero.titles.tr.join(' | ')} | ${calculateTotalExperience(resumeData.experiences, 'tr')} deneyim`,
-  },
-  en: {
-    totalExperience: calculateTotalExperience(resumeData.experiences, 'en'),
-    title: `${resumeData.hero.name} - ${resumeData.hero.titles.en[0]}`,
-    description: `${resumeData.hero.titles.en.join(' | ')} | ${calculateTotalExperience(resumeData.experiences, 'en')} experience`,
-  },
-} as const;
+type Lang = 'tr' | 'en';
+
+export const revalidate = 86400;
+
+export const dynamicParams = false;
+
+const getPageData = (lang: Lang) => {
+  const totalExperience = calculateTotalExperience(resumeData.experiences, lang);
+  const experienceLabel = lang === 'tr' ? 'deneyim' : 'experience';
+
+  return {
+    totalExperience,
+    title: `${resumeData.hero.name} - ${resumeData.hero.titles[lang][0]}`,
+    description: `${resumeData.hero.titles[lang].join(' | ')} | ${totalExperience} ${experienceLabel}`,
+  };
+};
 
 /**
  * Next.js tarafından build zamanında çağrılır
@@ -62,17 +55,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { lang: 'tr' | 'en' };
+  params: Promise<{ lang: Lang }>;
 }): Promise<Metadata> {
-  // Tüm params objesini bekle
-  const resolvedParams = await Promise.resolve(params);
-  const lang = resolvedParams.lang;
+  const { lang } = await params;
+  const pageData = getPageData(lang);
 
   // Ortama göre base URL belirle
   const baseUrl =
-    process.env.NODE_ENV === 'production'
-      ? config.security.cors.origins.production[0]
-      : config.security.cors.origins.development[0];
+    process.env.NODE_ENV === 'production' ? config.domain.production : config.domain.development;
 
   // Tüm dillerdeki title'ları keywords olarak kullan ve duplicate'leri kaldır
   const keywords = Array.from(
@@ -80,14 +70,15 @@ export async function generateMetadata({
   );
 
   return {
-    title: staticData[lang].title,
-    description: staticData[lang].description,
+    title: pageData.title,
+    description: pageData.description,
     keywords,
     authors: [{ name: resumeData.hero.name }],
     metadataBase: new URL(baseUrl),
     openGraph: {
-      title: staticData[lang].title,
-      description: staticData[lang].description,
+      title: pageData.title,
+      description: pageData.description,
+      url: `/${lang}`,
       images: [
         {
           url: resumeData.hero.avatar,
@@ -101,8 +92,8 @@ export async function generateMetadata({
     },
     twitter: {
       card: 'summary',
-      title: staticData[lang].title,
-      description: staticData[lang].description,
+      title: pageData.title,
+      description: pageData.description,
       images: [resumeData.hero.avatar],
     },
     robots: {
@@ -110,6 +101,7 @@ export async function generateMetadata({
       follow: true,
     },
     alternates: {
+      canonical: `/${lang}`,
       languages: {
         tr: '/tr',
         en: '/en',
@@ -130,10 +122,8 @@ export async function generateMetadata({
  * @returns {Promise<JSX.Element>} Render edilecek sayfa içeriği
  * @see {@link PageContent} Asıl içeriği render eden client component
  */
-export default async function Page({ params }: { params: { lang: 'tr' | 'en' } }) {
-  // Tüm params objesini bekle
-  const resolvedParams = await Promise.resolve(params);
-  const lang = resolvedParams.lang;
+export default async function Page({ params }: { params: Promise<{ lang: Lang }> }) {
+  const { lang } = await params;
 
   const blogPosts = await fetchBlogPosts();
   const hero: Hero = resumeData.hero;
@@ -143,7 +133,7 @@ export default async function Page({ params }: { params: { lang: 'tr' | 'en' } }
     <PageContent
       lang={lang}
       blogPosts={blogPosts}
-      totalExperience={staticData[lang].totalExperience}
+      totalExperience={getPageData(lang).totalExperience}
       hero={hero}
       cvFiles={cvFiles}
     />

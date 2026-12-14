@@ -4,7 +4,7 @@ const ALIGNMENT = {
 } as const;
 
 const AVATAR_SIZES = {
-  xs: 200,
+  xs: 160,
   sm: 250,
   md: 300,
 } as const;
@@ -20,9 +20,10 @@ export const heroSectionStyles = {
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: {
-      xs: `calc(100vh - ${HEADER_HEIGHTS.xs}px)`,
+      xs: 'auto',
       md: `calc(100vh - ${HEADER_HEIGHTS.md}px)`,
     },
+    pt: { xs: 6, md: 0 },
   },
   AVATAR: {
     width: AVATAR_SIZES,
@@ -33,7 +34,7 @@ export const heroSectionStyles = {
   },
   STACK: {
     position: 'relative',
-    pb: { xs: 8, md: 12 },
+    pb: { xs: 4, md: 12 },
     width: '100%',
     maxWidth: '1200px',
     margin: '0 auto',
@@ -41,7 +42,7 @@ export const heroSectionStyles = {
     flexDirection: { xs: 'column', md: 'row' },
     justifyContent: { xs: 'center', md: 'flex-start' },
     alignItems: 'center',
-    gap: { xs: 4, md: 8 },
+    gap: { xs: 2, md: 8 },
     px: { xs: 2, md: 4 },
     '&::after': {
       content: '""',
@@ -82,7 +83,7 @@ export const heroSectionStyles = {
     display: 'flex',
     justifyContent: 'center',
     alignItems: 'center',
-    mt: { xs: -4, md: -6 },
-    mb: { xs: 4, md: 6 },
+    mt: { xs: 3, md: -6 },
+    mb: { xs: 2, md: 6 },
   },
 } as const; 
